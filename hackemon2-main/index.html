@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HACKEMON 2.0 — Register Your Trainer</title>
+        <link rel="icon" type="image/png" href="assets/pokeball-pixel.png">
+        <meta
+            name="description"
+            content="HACKEMON 2.0 — CTF competition by CODING CLUB, RVCE. Catch the flag. Hack the system. Be the Pokemon Master."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <main class="page">
+             <div class="brand-bar">
+                <div class="brand-slot brand-left">
+                    <img
+                        src="assets/college-logo.png"
+                        alt="CODING CLUB"
+                        class="brand-logo"
+                        onerror="
+                            this.style.display = 'none';
+                            this.nextElementSibling.style.display = 'flex';
+                        "
+                    />
+                <div class="brand-fallback" style="display: flex; align-items: center;">
+                    <img src="assets/rvce-logo.png" alt="RVCE Logo" style="height: 50px; width: auto;">
+                </div>
+                </div>
+
+                <p class="brand-tagline">
+                    CATCH THE FLAG.&nbsp; HACK THE SYSTEM.<br />BECOME THE
+                    POKEMON MASTER
+                </p>
+
+                <div class="brand-slot brand-right">
+                    <img
+                        src="assets/club-logo.png"
+                        alt="Coding Club"
+                        class="brand-logo"
+                        onerror="
+                            this.style.display = 'none';
+                            this.nextElementSibling.style.display = 'flex';
+                        "
+                    />
+                <div class="brand-fallback" style="display: flex; align-items: center;">
+                    <img src="assets/cc-logo.png" alt="RVCE Logo" style="height: 60px; width: auto;">
+                </div>
+                </div>
+            </div>
+
+
+            <!-- ============ HERO ============ -->
+            <header class="hero">
+                <img 
+                    src="assets/hackemon-header.png" 
+                    alt="HACKEMON 2.0 - Catch The Flag, Hack The System, Be The Pokemon Master"
+                    class="header-image"
+                />
+            </header>
+
+                <!-- ============ GUESS PROMPT (inline) ============ -->
+                <section
+                    class="guess-prompt"
+                    aria-label="Pokemon identification challenge"
+                >
+                    <span class="corner-knob c-tl" aria-hidden="true"></span>
+                    <span class="corner-knob c-tr" aria-hidden="true"></span>
+                    <span class="corner-knob c-bl" aria-hidden="true"></span>
+                    <span class="corner-knob c-br" aria-hidden="true"></span>
+
+                    <div class="gp-title-row">
+                        <h2 class="gp-title">Who's That Pokémon?</h2>
+                        <span class="gp-status" id="gp-status">LOCKED</span>
+                    </div>
+                    <p class="gp-help">
+                        Guess the Pokemon below to unlock registration.
+                    </p>
+
+                    <form
+                        id="guess-form"
+                        class="guess-form"
+                        autocomplete="off"
+                        novalidate
+                    >
+                        <div class="guess-row">
+                            <span class="guess-caret">&gt;</span>
+                            <input
+                                type="text"
+                                id="guess-input"
+                                class="guess-input"
+                                placeholder="Enter pokemon name..."
+                                maxlength="40"
+                                autocomplete="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                aria-label="pokemon name guess"
+                            />
+                            <button type="submit" class="guess-btn">
+                                <span class="pb-mini" aria-hidden="true"></span>
+                                CATCH
+                            </button>
+                        </div>
+
+                        <div class="guess-meta">
+                            <button
+                                type="button"
+                                id="guess-hint-btn"
+                                class="guess-link"
+                            >
+                                Need a hint?
+                            </button>
+                            <span class="guess-tries"
+                                >Attempts:
+                                <span id="guess-tries-count">0</span></span
+                            >
+                        </div>
+
+                        <div id="guess-hint" class="guess-hint" hidden></div>
+                        <div
+                            id="guess-feedback"
+                            class="guess-feedback"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </form>
+                </section>
+
+                <!-- Pokemon silhouette (puzzle subject) -->
+                <div class="stage-solo">
+                    <div class="silhouette-stage" aria-hidden="true">
+                        <div class="pixel-dots">
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="floating-pokeball">
+                            <span class="pb-button"></span>
+                            <span class="sparkle s1">+</span>
+                            <span class="sparkle s2">+</span>
+                            <span class="sparkle s3">+</span>
+                        </div>
+
+                        <svg
+                            class="monster"
+                            data-pokemon="pikachu"
+                            role="img"
+                            aria-label="Mystery Pokemon silhouette"
+                            version="1.1"
+                            id="Layer_1"
+                            xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            x="0px"
+                            y="0px"
+                            width="100%"
+                            viewBox="0 0 736 736"
+                            enable-background="new 0 0 736 736"
+                            xml:space="preserve"
+                        >
+                            <path
+                                fill="#000000"
+                                opacity="1.000000"
+                                stroke="none"
+                                d="
+                            M390.464661,653.669373
+	C376.753723,657.050476 363.063446,657.616394 349.516418,658.991211
+	C329.113495,661.061646 308.587494,660.294373 288.101196,660.366882
+	C275.553009,660.411255 263.244019,658.325745 250.831528,657.149353
+	C249.267456,657.001038 247.651749,656.512878 246.933380,655.198853
+	C244.845245,651.379028 241.664032,651.470520 237.967316,651.859863
+	C218.409180,653.919617 198.773865,654.429565 179.120911,654.443848
+	C177.956375,654.444702 176.790695,654.458008 175.627548,654.413208
+	C173.327118,654.324707 171.307343,653.554077 170.255112,651.391846
+	C169.158463,649.138489 170.220169,647.232178 171.594604,645.422058
+	C175.808517,639.872070 181.384155,635.975464 187.238617,632.403564
+	C188.892715,631.394287 190.904282,630.848755 192.063080,628.723816
+	C186.496307,625.328979 180.686020,622.504211 175.560760,618.497131
+	C162.336960,608.158325 156.065186,594.368652 154.911743,577.986084
+	C154.027924,565.433228 155.205368,553.036560 158.836731,540.963623
+	C159.892242,537.454468 158.573486,536.114075 155.420135,535.314209
+	C149.551453,533.825317 144.374969,530.838745 139.203583,527.750977
+	C127.607376,520.827148 125.356834,509.145874 122.643372,497.324890
+	C118.369202,478.704926 118.487770,459.825439 120.093437,441.161285
+	C121.994125,419.067932 127.647011,397.588806 137.924973,377.678345
+	C139.836868,373.974579 139.384476,371.984528 136.264267,369.326263
+	C110.725403,347.568420 90.121445,321.808167 75.154930,291.760559
+	C64.793770,270.958954 60.757133,248.741867 61.778690,225.504166
+	C62.392574,211.539948 65.571472,198.255035 70.645462,185.318192
+	C71.796310,182.383957 73.566055,181.504013 76.477951,182.549240
+	C85.980957,185.960266 92.955399,182.767471 99.132080,175.054810
+	C106.432884,165.938477 110.251015,154.990891 116.267616,145.215881
+	C131.286118,120.815697 152.316971,104.479141 179.918732,96.938644
+	C214.891754,87.384392 249.182571,90.575821 282.765320,103.493843
+	C285.590210,104.580475 288.020935,104.784264 290.900024,103.686302
+	C313.563782,95.043228 337.319427,92.475060 361.305084,90.684372
+	C385.386932,88.886497 409.291992,90.377235 432.973663,94.137604
+	C463.176453,98.933464 492.405457,107.180862 518.706177,123.632263
+	C523.787781,126.810898 523.978577,128.063721 519.616760,132.218613
+	C514.985657,136.630051 509.473907,139.747574 503.918915,142.799622
+	C501.759491,143.986069 499.402832,144.893494 497.789459,146.762497
+	C497.622314,148.394089 498.744080,148.949081 499.761902,149.460190
+	C514.970093,157.097076 529.649231,165.598770 543.098083,176.087708
+	C545.542847,177.994415 547.309387,176.796371 549.336548,175.411331
+	C568.456604,162.347382 588.220459,150.332657 608.513916,139.180450
+	C631.002319,126.821968 654.186035,115.911438 677.790527,105.882095
+	C683.295166,103.543243 684.230225,103.936691 685.516602,110.073410
+	C688.278503,123.250046 690.457458,136.551987 693.364380,149.694412
+	C698.023865,170.760361 701.514954,192.065567 706.691833,213.027969
+	C709.121277,222.865311 710.692017,232.912720 712.766968,242.840897
+	C713.363281,245.694321 712.315247,247.300903 709.716064,248.186783
+	C687.669922,255.700806 665.639160,263.260162 643.574890,270.720581
+	C626.562012,276.472992 609.534424,282.185150 592.453857,287.731903
+	C587.851135,289.226593 586.619873,291.585785 587.943848,296.298615
+	C595.358948,322.693970 602.446533,349.181549 609.909180,375.563171
+	C611.182434,380.064178 609.797913,381.489655 605.670959,382.390594
+	C589.595886,385.899872 573.541382,389.515717 557.544556,393.363495
+	C551.511963,394.814575 551.199463,395.902191 553.398010,401.823151
+	C557.913391,413.983582 562.336975,426.181152 567.086731,438.249939
+	C568.634155,442.181976 567.848816,444.367004 564.138672,446.267395
+	C555.989014,450.441833 548.015808,454.959259 539.917480,459.236176
+	C536.609192,460.983368 535.332397,463.067871 536.948975,466.880829
+	C539.610535,473.158630 541.786499,479.640472 544.297729,485.984619
+	C545.765930,489.693756 545.109863,492.053650 541.291260,494.069855
+	C528.480530,500.833740 515.892395,508.018188 503.115601,514.848145
+	C500.396423,516.301697 499.362183,518.061584 499.194885,521.083618
+	C497.615814,549.607788 486.926788,574.303955 467.568939,595.257568
+	C451.097595,613.086609 431.196808,625.790161 408.646301,634.525024
+	C406.966827,635.175476 404.806183,635.162048 404.741608,638.175842
+	C404.538422,647.658630 402.727173,649.857849 393.747040,652.754578
+	C392.797241,653.060974 391.819336,653.280396 390.464661,653.669373
+                            M394.079163,202.476593
+	C387.360291,202.079361 380.641388,201.682129 373.602661,201.266006
+	C373.710297,202.850281 373.605652,203.697418 373.841858,204.435440
+	C379.015533,220.601318 379.703400,237.422455 381.443390,254.123962
+	C382.785522,267.006226 384.312164,280.013641 389.106750,292.176056
+	C396.216431,310.211304 405.611542,327.073822 417.374664,342.508301
+	C433.010284,363.023926 449.337158,383.011780 463.592499,404.564667
+	C476.800323,424.533722 487.898010,445.473602 494.218628,468.698425
+	C495.890625,474.842072 497.224274,481.077789 498.862762,487.893036
+	C503.664276,484.040924 507.797241,480.732361 511.921753,477.413300
+	C514.164185,475.608765 513.965698,473.552612 512.768188,471.184021
+	C509.914001,465.538513 507.332581,459.752106 504.380035,454.160400
+	C502.493469,450.587585 502.830505,448.252960 506.428162,445.871948
+	C513.052063,441.488129 519.348083,436.608887 526.033691,431.752319
+	C518.128174,416.699219 510.579590,402.082794 502.762421,387.611450
+	C500.807037,383.991608 500.772949,381.692535 504.613525,379.459381
+	C510.793518,375.865936 516.663574,371.741455 522.824036,368.112061
+	C531.258972,363.142700 539.843140,358.426697 548.181885,353.704865
+	C548.124756,351.241638 547.009399,349.748718 546.049011,348.218292
+	C524.270752,313.514709 501.949951,279.169250 477.965759,245.937424
+	C475.699554,242.797440 475.664978,240.569214 478.240906,237.658813
+	C487.066315,227.687546 495.796570,217.639725 504.957703,207.963821
+	C507.889282,204.867538 511.541840,202.123688 513.297058,198.056274
+	C511.722992,196.857162 510.529236,196.999283 509.391510,197.179443
+	C493.785828,199.650635 478.127777,201.484207 462.354736,202.707489
+	C439.869751,204.451355 417.450317,204.368042 394.079163,202.476593
+                            z"
+                            />
+                        </svg>
+                        <div class="ground-shadow"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ============ EVENT DETAILS CARD ============ -->
+            <section class="event-section" aria-label="Event details">
+                <div class="event-card">
+                    <span class="corner-knob c-tl" aria-hidden="true"></span>
+                    <span class="corner-knob c-tr" aria-hidden="true"></span>
+                    <span class="corner-knob c-bl" aria-hidden="true"></span>
+                    <span class="corner-knob c-br" aria-hidden="true"></span>
+
+                    <img src="assets/trainer.png" alt="Trainer sprite" class="trainer-sprite" />
+
+                    <ul class="event-list">
+                        <li>
+                            <span class="li-ball" aria-hidden="true"></span
+                            >Exclusively for
+                            <span class="hl-red">1st Years</span>
+                        </li>
+                        <li>
+                            <span class="li-ball" aria-hidden="true"></span
+                            >Date:
+                            <span class="hl-red"
+                                >19<sup>th</sup> June 2026</span
+                            >
+                        </li>
+                        <li>
+                            <span class="li-ball" aria-hidden="true"></span
+                            >Venue: <span class="hl-red">DTH</span>
+                        </li>
+                    </ul>
+
+                    <div class="event-card-footer">
+                        <span class="rs-text">Register Below!</span>
+                        <span class="rs-arrow">&#9660;</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ ABOUT / TRACKS ============ -->
+            <section class="register-section" id="register">
+                <h2 class="section-heading">
+                    <span class="prompt">&gt;_</span> REGISTER_TRAINER.EXE
+                </h2>
+
+                <form
+                    id="register-form"
+                    class="pixel-box register-form"
+                    novalidate
+                >
+                    <span class="corner-knob c-tl" aria-hidden="true"></span>
+                    <span class="corner-knob c-tr" aria-hidden="true"></span>
+                    <span class="corner-knob c-bl" aria-hidden="true"></span>
+                    <span class="corner-knob c-br" aria-hidden="true"></span>
+
+                    <div class="form-grid">
+                        <label class="field">
+                            <span class="field-label">TRAINER NAME</span>
+                            <input
+                                type="text"
+                                name="name"
+                                required
+                                maxlength="60"
+                                autocomplete="name"
+                                placeholder="Ash Ketchum"
+                            />
+                        </label>
+
+                        <label class="field">
+                            <span class="field-label">USN</span>
+                            <input
+                                type="text"
+                                name="studentId"
+                                required
+                                maxlength="30"
+                                placeholder="1RV25CS456"
+                            />
+                        </label>
+
+                        <label class="field field-wide">
+                            <span class="field-label">EMAIL</span>
+                            <input
+                                type="email"
+                                name="email"
+                                required
+                                autocomplete="email"
+                                placeholder="ashketchum.cs25@rvce.edu.in"
+                            />
+                        </label>
+
+                        <label class="field">
+                            <span class="field-label">PHONE</span>
+                            <input
+                                type="tel"
+                                name="phone"
+                                required
+                                pattern="[0-9+\- ]{7,15}"
+                                placeholder="+91 9xxxxxxxxx"
+                            />
+                        </label>
+
+                        <label class="field">
+                            <span class="field-label">BRANCH</span>
+                            <select name="branch" required>
+                                <option value="">
+                                    -- Choose your starter --
+                                </option>
+                                <option>CS</option>
+                                <option>CI</option>
+                                <option>CD</option>
+                                <option>CY</option>
+                                <option>AS</option>
+                                <option>BT</option>
+                                <option>CH</option>
+                                <option>CV</option>
+                                <option>EC</option>
+                                <option>EE</option>
+                                <option>IM</option>
+                                <option>ME</option>
+                                <option>ET</option>
+                            </select>
+                        </label>
+
+                        <fieldset class="field field-wide radio-field">
+                            <span class="field-label">EXPERIENCE LEVEL</span>
+                            <div class="radio-group">
+                                <label class="radio-opt">
+                                    <input
+                                        type="radio"
+                                        name="experience"
+                                        value="Beginner"
+                                        required
+                                    />
+                                    <span>BEGINNER</span>
+                                </label>
+                                <label class="radio-opt">
+                                    <input
+                                        type="radio"
+                                        name="experience"
+                                        value="Intermediate"
+                                    />
+                                    <span>INTERMEDIATE</span>
+                                </label>
+                                <label class="radio-opt">
+                                    <input
+                                        type="radio"
+                                        name="experience"
+                                        value="Advanced"
+                                    />
+                                    <span>ADVANCED</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <label class="field field-wide">
+                            <span class="field-label"
+                                >TEAM NAME
+                                <small class="opt"
+                                    >(optional &mdash; solo is fine)</small
+                                ></span
+                            >
+                            <input
+                                type="text"
+                                name="teamName"
+                                maxlength="40"
+                                placeholder="Team Rocket"
+                            />
+                        </label>
+
+                        <div class="field field-wide teammates-block">
+                            <div class="teammates-header">
+                                <span class="field-label"
+                                    >TEAMMATES
+                                    <small class="opt"
+                                        >(optional &mdash; up to 2 more, max
+                                        team of 3)</small
+                                    ></span
+                                >
+                                <button
+                                    type="button"
+                                    class="add-teammate-btn"
+                                    id="add-teammate-btn"
+                                >
+                                    <span
+                                        class="pb-mini"
+                                        aria-hidden="true"
+                                    ></span>
+                                    + ADD TEAMMATE
+                                </button>
+                            </div>
+                            <div
+                                class="teammates-list"
+                                id="teammates-list"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="register-btn">
+                        <span class="submit-pb" aria-hidden="true">
+                            <span class="pb-button"></span>
+                        </span>
+                        <span class="submit-text" id="submit-text"
+                            >&gt;&gt;&nbsp;CATCH 'EM ALL&nbsp;&lt;&lt;</span
+                        >
+                    </button>
+
+                    <div
+                        class="form-status"
+                        id="form-status"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+                </form>
+
+                <!-- ============ SUCCESS BAR — WHATSAPP GROUP ============ -->
+                <div class="success-bar" id="success-bar" hidden>
+                    <div class="success-bar-content">
+                        <div class="success-message">
+                            <span class="success-icon">✓</span>
+                            <span>Registration successful! Join the squad:</span>
+                        </div>
+                        <a
+                            href="https://chat.whatsapp.com/FRQq4wWzOpN0wbAsIEAWKt"
+                            class="whatsapp-link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="wa-icon">📱</span>
+                            JOIN WHATSAPP GROUP
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ TERMINAL FOOTER ============ -->
+            <footer class="terminal">
+                <div class="terminal-bar">
+                    <span class="t-dot t-r"></span>
+                    <span class="t-dot t-y"></span>
+                    <span class="t-dot t-g"></span>
+                    <span class="t-title">hackemon — bash</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="t-line">
+                        <span class="t-user">user@hackemon</span
+                        ><span class="t-sep">:</span
+                        ><span class="t-path">~</span
+                        ><span class="t-sep">$</span>
+                        <span class="t-cmd">whoami</span>
+                    </div>
+                    <div class="t-line t-out">future_champion</div>
+                    <div class="t-line">
+                        <span class="t-user">user@hackemon</span
+                        ><span class="t-sep">:</span
+                        ><span class="t-path">~</span
+                        ><span class="t-sep">$</span>
+                        <span class="cursor"></span>
+                    </div>
+                </div>
+                <div class="footer-marks">
+                    <span>&copy; CODING CLUB &middot; RVCE</span>
+                    <span class="foot-icons" aria-hidden="true">
+                        <svg viewBox="0 0 16 16">
+                            <rect
+                                x="1"
+                                y="3"
+                                width="14"
+                                height="8"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.4"
+                            />
+                            <rect
+                                x="0"
+                                y="12"
+                                width="16"
+                                height="2"
+                                fill="currentColor"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 16 16">
+                            <path
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.4"
+                                d="M3 8a5 5 0 0 1 10 0M5 9a3 3 0 0 1 6 0M7 10a1 1 0 0 1 2 0"
+                            />
+                            <circle cx="8" cy="12" r="1" fill="currentColor" />
+                        </svg>
+                        <svg viewBox="0 0 16 16">
+                            <path
+                                fill="currentColor"
+                                d="M5 1h6v3h2v3a3 3 0 0 1-3 3v2h1v1H5v-1h1v-2a3 3 0 0 1-3-3V4h2V1z"
+                            />
+                        </svg>
+                    </span>
+                </div>
+            </footer>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
